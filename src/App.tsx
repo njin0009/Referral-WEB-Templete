@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
 import { Mail } from "lucide-react";
-import { getJobs, getProfile, submitMessage } from "@/api";
-import type { Job, Profile } from "@/data/site-data";
+import { getProfile, submitMessage } from "@/api";
+import type { Profile } from "@/data/site-data";
 import { Button } from "@/components/ui/button";
 import {
-  jobs as fallbackJobs,
   managementTimeline,
   profile as fallbackProfile,
   technicalTimeline,
 } from "@/data/site-data";
-import ReferralRoles from "@/components/ui/team";
 import ProfileCapabilityGallery from "@/components/profile-capability-gallery";
 
 export type Language = "zh" | "en";
@@ -20,14 +18,13 @@ function scrollToId(id: string) {
 
 const copy = {
   zh: {
-    siteTitle: "Nora Jin｜Bupa 内推作品集",
+    siteTitle: "Nora Jin｜作品集",
     navProfile: "个人资料",
-    navBupa: "Bupa 职位",
     navMessage: "留言",
     langSwitch: "English",
     messageKicker: "留言",
     messageTitle: "给 Nora 留言",
-    messageLead: "如果你愿意为 Nora 提供内推、面试建议或职位线索，可以在这里留下联系方式和简短说明。Nora 会认真查看并尽快回复。",
+    messageLead: "如果你有任何问题、合作机会或想法，欢迎在这里留下联系方式。Nora 会认真查看并尽快回复。",
     nameLabel: "姓名",
     emailLabel: "邮箱",
     emailPlaceholder: "你的邮箱",
@@ -40,14 +37,13 @@ const copy = {
     error: "暂时没有发送成功，请稍后再试，或直接通过页面上的邮箱联系 Nora。",
   },
   en: {
-    siteTitle: "Nora Jin · Bupa Referral Portfolio",
+    siteTitle: "Nora Jin · Portfolio",
     navProfile: "Profile",
-    navBupa: "Bupa Positions",
     navMessage: "Message",
     langSwitch: "中文",
     messageKicker: "Message",
     messageTitle: "Leave Nora a Message",
-    messageLead: "If you can offer a referral, role lead, hiring advice, or a quick conversation, please leave a short note here. Nora will review it carefully and follow up.",
+    messageLead: "If you have questions, collaboration ideas, or just want to connect, leave a short message here. Nora will review it carefully and follow up.",
     nameLabel: "Name",
     emailLabel: "Email",
     emailPlaceholder: "you@example.com",
@@ -116,13 +112,11 @@ function MessageSection({ language }: { language: Language }) {
 
 export default function App() {
   const [profile, setProfile] = useState<Profile>(fallbackProfile);
-  const [jobs, setJobs] = useState<Job[]>(fallbackJobs);
   const [language, setLanguage] = useState<Language>("en");
   const t = copy[language];
 
   useEffect(() => {
     void getProfile().then(setProfile).catch(() => setProfile(fallbackProfile));
-    void getJobs().then(setJobs).catch(() => setJobs(fallbackJobs));
   }, []);
 
   return (
@@ -131,7 +125,6 @@ export default function App() {
         <strong className="site-brand">{t.siteTitle}</strong>
         <div className="nav-links">
           <button onClick={() => scrollToId("profile")}>{t.navProfile}</button>
-          <button onClick={() => scrollToId("jobs")}>{t.navBupa}</button>
           <button onClick={() => scrollToId("message")}>{t.navMessage}</button>
         </div>
         <div className="nav-actions">
@@ -140,7 +133,6 @@ export default function App() {
           </button>
         </div>
       </nav>
-      <ReferralRoles jobs={jobs} language={language} profile={profile} />
       <ProfileCapabilityGallery
         language={language}
         management={managementTimeline}

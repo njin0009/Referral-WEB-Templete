@@ -51,10 +51,10 @@ export type CapabilityItem = {
 
 export const profile: Profile = {
   name: "Nora Jin",
-  role: "Product-minded technologist for Bupa digital roles",
+  role: "Product & Tech — PM · Full-Stack · QA",
   location: "Melbourne, Australia",
   summary:
-    "Bupa-relevant candidate profile across product strategy, international delivery, engineering QA, and stakeholder communication.",
+    "Cross-functional background in product strategy, full-stack development, and system testing across international teams in China, Sweden, and Australia.",
   email: "nuojin01@gmail.com",
   visa: "Eligible to apply for the 485 post-study work visa after graduating in June.",
   highlights: [
